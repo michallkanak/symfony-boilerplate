@@ -1,51 +1,15 @@
-# Symfony Boilerplate - Symfony 8.1 & PHP 8.4 & PostgreSQL 17 & Node.js 22 - fast start for Your project
+# Symfony Boilerplate
 
-[![PHP Version](https://img.shields.io/badge/PHP-8.4-777BB4?style=flat&logo=php)](https://www.php.net/)
-[![Symfony Version](https://img.shields.io/badge/Symfony-8.1-000000?style=flat&logo=symfony)](https://symfony.com/)
+[![PHP Version](https://img.shields.io/badge/PHP-8.5-777BB4?style=flat&logo=php)](https://www.php.net/)
+[![Symfony Version](https://img.shields.io/badge/Symfony-8.2-000000?style=flat&logo=symfony)](https://symfony.com/)
 [![PostgreSQL Version](https://img.shields.io/badge/PostgreSQL-17-336791?style=flat&logo=postgresql)](https://www.postgresql.org/)
-[![Node.js Version](https://img.shields.io/badge/Node.js-22-339933?style=flat&logo=node.js)](https://nodejs.org/)
-[![Doctrine ORM](https://img.shields.io/badge/Doctrine_ORM-3.3-FC6D26?style=flat)](https://www.doctrine-project.org/)
-[![PHPStan Level](https://img.shields.io/badge/PHPStan-Level_8-4C1?style=flat)](https://phpstan.org/)
+[![Node.js Version](https://img.shields.io/badge/Node.js-24-339933?style=flat&logo=node.js)](https://nodejs.org/)
+[![Tests](https://github.com/michallkanak/symfony-boilerplate/actions/workflows/tests.yml/badge.svg)](https://github.com/michallkanak/symfony-boilerplate/actions/workflows/tests.yml)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 
-A modern Docker-based Symfony boilerplate with PHP 8.4, Symfony 8.1, PostgreSQL 17, and the latest frontend tooling.
+A Docker-based starter project with Symfony 8.2, EasyAdmin 5, Doctrine ORM 3.8 and PostgreSQL 17.
 
-## 🚀 Actual Version (2026)
-
-This boilerplate has been updated to use:
-- **Symfony 8.1** (latest stable)
-- **PHP 8.4** (latest stable)
-- **PostgreSQL 17** (latest stable)
-- **Node.js 22** (latest LTS)
-- **Doctrine ORM 3.6** (latest stable)
-- **Bootstrap 5.3.8** (latest)
-- **Webpack Encore 7.2** (latest)
-- **EasyAdmin 5.5** (latest)
-- **Xdebug 3.x** (latest)
-- **PHPUnit 11.5** (latest)
-- **PHPStan 2.2** (latest)
-
-## 📦 What's Included
-
-### Backend
-- Symfony 8.1 Framework
-- PHP 8.4-FPM
-- Doctrine ORM 3.6 with PostgreSQL 17
-- EasyAdmin 5.5 for quick admin interfaces
-- Xdebug 3.x support (configurable)
-
-### Frontend
-- Webpack Encore 7.2
-- Bootstrap 5.3.8
-- Modern JavaScript with Babel
-- Sass support (Dart Sass)
-
-### Development Tools
-- Nginx (latest Alpine)
-- MailHog for email testing
-- Docker Compose for orchestration
-- PHPUnit 11.5 for testing
-- PHPStan 2.2 for static analysis
+Docker provides PHP 8.5 and Node.js 24. Without Docker, use PHP 8.4 or newer with `pdo_pgsql`, Node.js 24.11 or newer within the 24.x line, Composer and PostgreSQL 17. Frontend assets use Webpack Encore 7, Babel 8 and Bootstrap 5.3. Mailpit captures test email locally.
 
 ## 🛠️ Installation
 
@@ -76,7 +40,7 @@ This boilerplate has been updated to use:
 3. **Access the application**
    - Application: http://localhost
    - Admin: http://localhost/admin
-   - MailHog: http://localhost:8025
+   - Mailpit: http://localhost:8025
 
 ### Alternative: Manual Installation
 
@@ -101,7 +65,7 @@ If you prefer to run commands step by step:
 
 4. **Install frontend dependencies**
    ```bash
-   docker compose exec encore npm install
+   docker compose exec encore npm ci
    ```
 
 5. **Build assets**
@@ -117,7 +81,7 @@ If you prefer to run commands step by step:
 7. **Access the application**
    - Application: http://localhost
    - Admin: http://localhost/admin
-   - MailHog: http://localhost:8025
+   - Mailpit: http://localhost:8025
 
 ## 🔧 Configuration
 
@@ -155,7 +119,7 @@ make npm-watch
 ```
 
 ### Environment Variables
-Copy `.env` and adjust as needed for your environment.
+Copy `.env` to `.env.local` and adjust as needed for your environment.
 
 Key variables:
 - `APP_ENV` - Application environment (dev/prod)
@@ -244,79 +208,84 @@ Xdebug 3.x is configured with:
 ### Running Development Server
 ```bash
 # Watch and rebuild assets on change
-docker-compose exec encore npm run watch
+docker compose exec encore npm run watch
 
 # Dev server with hot reload
-docker-compose exec encore npm run dev-server
+docker compose exec encore npm run dev-server
 ```
 
 ### Database Commands
 ```bash
 # Create a new migration
-docker-compose exec php-fpm bin/console make:migration
+docker compose exec php-fpm bin/console make:migration
 
 # Run migrations
-docker-compose exec php-fpm bin/console doctrine:migrations:migrate
+docker compose exec php-fpm bin/console doctrine:migrations:migrate
 
 # Load fixtures (if configured)
-docker-compose exec php-fpm bin/console doctrine:fixtures:load
+docker compose exec php-fpm bin/console doctrine:fixtures:load
 ```
 
 ### Useful Symfony Commands
 ```bash
 # Clear cache
-docker-compose exec php-fpm bin/console cache:clear
+docker compose exec php-fpm bin/console cache:clear
 
 # List all routes
-docker-compose exec php-fpm bin/console debug:router
+docker compose exec php-fpm bin/console debug:router
 
 # Create a new controller
-docker-compose exec php-fpm bin/console make:controller
+docker compose exec php-fpm bin/console make:controller
 
 # Create a new entity
-docker-compose exec php-fpm bin/console make:entity
+docker compose exec php-fpm bin/console make:entity
 ```
 
 ## 🧪 Testing & Code Quality
 
-### Running Tests with PHPUnit
+### Running Tests with PHPUnit 12.5
+
+Build the frontend assets first. The test environment uses a separate PostgreSQL database with the suffix `_test`.
 
 ```bash
-# Install/update dependencies first (if not already done)
-docker-compose exec php-fpm composer update
+docker compose exec php-fpm composer install
+docker compose exec encore npm ci
+docker compose exec encore npm run build
+docker compose exec php-fpm bin/console --env=test doctrine:database:create --if-not-exists
+docker compose exec php-fpm bin/console --env=test doctrine:migrations:migrate --no-interaction
 
 # Run all tests
-docker-compose exec php-fpm vendor/bin/phpunit
+docker compose exec php-fpm vendor/bin/phpunit
 
 # Run tests with coverage
-docker-compose exec php-fpm vendor/bin/phpunit --coverage-html var/coverage
+docker compose exec php-fpm vendor/bin/phpunit --coverage-html var/coverage
 
 # Run specific test file
-docker-compose exec php-fpm vendor/bin/phpunit tests/ApplicationAvailabilityTest.php
+docker compose exec php-fpm vendor/bin/phpunit tests/ApplicationAvailabilityTest.php
 
-# Run tests in a specific directory
-docker-compose exec php-fpm vendor/bin/phpunit tests/Unit
 ```
 
-### Static Analysis with PHPStan
+### Static Analysis and Code Style
+
+Run `make phpstan` and `make cs-check` in the Compose environment.
 
 ```bash
 # Run PHPStan analysis
-docker-compose exec php-fpm vendor/bin/phpstan analyse
+docker compose exec php-fpm vendor/bin/phpstan analyse
 
 # Run with specific level (0-9)
-docker-compose exec php-fpm vendor/bin/phpstan analyse --level 8
+docker compose exec php-fpm vendor/bin/phpstan analyse --level 8
 
 # Generate baseline (ignore current errors)
-docker-compose exec php-fpm vendor/bin/phpstan analyse --generate-baseline
+docker compose exec php-fpm vendor/bin/phpstan analyse --generate-baseline
 
 # Clear result cache
-docker-compose exec php-fpm vendor/bin/phpstan clear-result-cache
+docker compose exec php-fpm vendor/bin/phpstan clear-result-cache
 ```
 
 ### Code Quality Best Practices
 
-- **PHPStan Level**: Currently set to level 8 (strictest)
+- **PHPStan Level**: Currently set to level 8
 - **Test Coverage**: Generate coverage reports to ensure code quality
 
 ## 🐳 Docker Services
@@ -324,7 +293,7 @@ docker-compose exec php-fpm vendor/bin/phpstan clear-result-cache
 | Service | Container Name | Port | Description |
 |---------|---------------|------|-------------|
 | nginx | sb-nginx | 80, 443 | Web server |
-| php-fpm | sb-php-fpm | 9000 | PHP 8.4 FPM |
+| php-fpm | sb-php-fpm | 9000 | PHP 8.5 FPM |
 | db | sb-db | 15432 | PostgreSQL 17 |
 | mailhog | sb-mailhog | 1025, 8025 | Email testing |
 | encore | sb-encore | - | Frontend build tool |
@@ -332,7 +301,7 @@ docker-compose exec php-fpm vendor/bin/phpstan clear-result-cache
 ## 📚 Additional Resources
 
 - [Symfony Documentation](https://symfony.com/doc/current/index.html)
-- [Doctrine ORM 3 Documentation](https://www.doctrine-project.org/projects/doctrine-orm/en/3.3/index.html)
+- [Doctrine ORM 3 Documentation](https://www.doctrine-project.org/projects/doctrine-orm/en/3.8/index.html)
 - [EasyAdmin Documentation](https://symfony.com/bundles/EasyAdminBundle/current/index.html)
 - [Webpack Encore Documentation](https://symfony.com/doc/current/frontend.html)
 

@@ -1,4 +1,4 @@
-FROM php:8.4-fpm
+FROM php:8.5-fpm
 
 COPY script.sh /usr/bin/script
 RUN chmod +x /usr/bin/script
@@ -21,7 +21,7 @@ RUN apt-get update && \
         libwebp-dev && \
     pecl install apcu && \
     docker-php-ext-configure pgsql -with-pgsql=/usr/local/pgsql && \
-    docker-php-ext-install -j$(nproc) zip opcache intl pdo_pgsql pgsql bcmath && \
+    docker-php-ext-install -j$(nproc) zip intl pdo_pgsql pgsql bcmath && \
     docker-php-ext-enable apcu pdo_pgsql sodium && \
     docker-php-ext-configure gd --with-jpeg --with-webp --with-freetype && \
     docker-php-ext-install gd && \

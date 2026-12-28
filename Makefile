@@ -48,7 +48,7 @@ install: ## Fresh install (build, start, install dependencies)
 	make build
 	make up
 	docker compose exec php-fpm composer install
-	docker compose exec encore npm install
+	docker compose exec encore npm ci
 	docker compose exec encore npm run build
 	docker compose exec php-fpm bin/console doctrine:migrations:migrate --no-interaction
 	@echo "${COLOR_INFO}Installation complete!${COLOR_RESET}"
