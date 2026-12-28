@@ -1,7 +1,14 @@
 {
     "type": "module",
+    "engines": {
+        "node": "^24.11.0"
+    },
     "devDependencies": {
-        "webpack-notifier": "^1.15.0"
+        "webpack-dev-server": "^6.4.1"
+    },
+    "overrides": {
+        "css-what": "^8.1.0",
+        "domutils": "^4.1.2"
     },
     "license": "UNLICENSED",
     "private": true,
@@ -12,13 +19,13 @@
         "build": "encore production --progress"
     },
     "dependencies": {
-        "@babel/core": "^8.0.0",
-        "@babel/preset-env": "^8.0.0",
+        "@babel/core": "^8.1.9",
+        "@babel/preset-env": "^8.1.5",
         "@popperjs/core": "^2.11.8",
-        "@symfony/webpack-encore": "^7.2.0",
-        "bootstrap": "^5.3.8",
+        "@symfony/webpack-encore": "^7.2.1",
+        "bootstrap": "^5.3.9",
         "copy-webpack-plugin": "^14.0.0",
-        "webpack": "^5.109.2",
-        "webpack-cli": "^7.2.2"
+        "webpack": "^5.114.4",
+        "webpack-cli": "^7.3.4"
     }
 }
